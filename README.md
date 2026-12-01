@@ -1,13 +1,13 @@
 # EditByVoice
 
-A background voice-control tool for **Mozilla Firefox** on Windows. Click buttons, follow links, and navigate browser history by voice without minimizing a game or fullscreen app on your main monitor.
+A lightweight background voice-control tool for **Mozilla Firefox** on Windows. Click buttons, follow links, and navigate browser history by voice without minimizing a game or fullscreen app on your main monitor.
 
 ## Download & Run (No Python Required)
 
 1. Go to **[Releases](../../releases)** on the right and download **`EditByVoice-Windows-x64.zip`**.
-2. Extract the archive into any folder (the speech recognition model is already included).
+2. Extract the archive into any folder.
 3. Launch **`EditByVoice.exe`**.
-   > The app automatically finds your installed Firefox and restarts it with the remote debugging port (`9222`) enabled.
+   > **First launch:** The app will automatically download and extract the `vosk-model-small-ru-0.22` speech recognition model (~45 MB) into the application folder, then find your installed Firefox and restart it with the remote debugging port (`9222`) enabled.
 
 ## Default Voice Commands (Russian)
 
@@ -23,7 +23,7 @@ Click commands are triggered **only after the wake word «нажми»** (you ca
 By default, the app is configured for Russian (`vosk-model-small-ru-0.22`), **but you can easily switch it to English or any other language supported by Vosk**:
 
 1. Download a model for your language from the [Vosk Models page](https://alphacephei.com/vosk/models) (for example, `vosk-model-small-en-us-0.15` for English) and extract it into the application folder.
-2. Open `src/editbyvoice/voice_clicker.py` and update the model path and command keywords at the top of the file:
+2. Open `src/editbyvoice/voice_clicker.py` and update the model path, download URL (optional), and command keywords at the top of the file:
 
 ```python
 MODEL_PATH = os.path.join(BASE_DIR, "vosk-model-small-en-us-0.15")
@@ -46,8 +46,7 @@ Requires Python 3.11+ and `uv` (or `pip`).
 uv sync
 ```
 
-2. Download the **`vosk-model-small-ru-0.22`** speech recognition model from the [Vosk website](https://alphacephei.com/vosk/models) and extract it into the project root.
-3. Run the script:
+2. Run the script (it will automatically download `vosk-model-small-ru-0.22` on first run, or you can extract it into the project root manually):
 
 ```powershell
 uv run src/editbyvoice/voice_clicker.py
